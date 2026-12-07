@@ -35,11 +35,11 @@
 <p><b>项目素材：</b>产品标志、包装主视觉、产品细节图及三种视频版本。</p>
 <div class="actions"><a class="btn primary" href="#handcream-versions">查看三个版本</a><a class="btn" href="#handcream-process">查看产品视觉</a></div>
 </div></div></div>
-<div id="handcream-versions" class="section-head" style="margin-top:42px"><div><div class="kicker">PROJECT 001 / VIDEO VERSIONS</div><h2 style="font-size:30px">三个独立呈现版本</h2></div><div class="section-intro">点击对应版本播放。视频文件放入 assets/videos 文件夹后即可在网页中直接播放。</div></div>
+<div id="handcream-versions" class="section-head" style="margin-top:42px"><div><div class="kicker">PROJECT 001 / VIDEO VERSIONS</div><h2 style="font-size:30px">三个独立呈现版本</h2></div><div class="section-intro">点击对应版本播放。剧情版通过哔哩哔哩嵌入播放；TVC版与旁白版使用 assets/videos 文件夹中的本地视频。</div></div>
 <div class="grid">
-<article class="card"><div class="thumb" data-mark="VOICE"><button class="play" onclick="playLocalVideo('旁白版','assets/videos/旁白版加水印.mp4')">▶</button></div><div class="card-body"><div class="tag">VERSION A · VOICEOVER</div><h3>旁白版</h3><p>约30秒｜旁白叙事版本</p><button class="text-link" onclick="playLocalVideo('旁白版','assets/videos/旁白版加水印.mp4')">在线播放 ↗</button></div></article>
+<article class="card"><div class="thumb" data-mark="STORY"><button class="play" onclick="playBilibiliVideo('护手霜剧情版','BV1tykSzyEHd')">▶</button></div><div class="card-body"><div class="tag">VERSION A · STORY</div><h3>剧情版</h3><p>约50秒｜剧情表达版本</p><button class="text-link" onclick="playBilibiliVideo('护手霜剧情版','BV1tykSzyEHd')">B站在线播放 ↗</button></div></article>
 <article class="card"><div class="thumb" data-mark="TVC"><button class="play" onclick="playLocalVideo('TVC广告版','assets/videos/TVC版加水印.mp4')">▶</button></div><div class="card-body"><div class="tag">VERSION B · TVC</div><h3>TVC广告版</h3><p>约29秒｜商业广告呈现版本</p><button class="text-link" onclick="playLocalVideo('TVC广告版','assets/videos/TVC版加水印.mp4')">在线播放 ↗</button></div></article>
-<article class="card"><div class="thumb" data-mark="STORY"><button class="play" onclick="playLocalVideo('剧情版','assets/videos/剧情版护手霜加水印.mp4')">▶</button></div><div class="card-body"><div class="tag">VERSION C · STORY</div><h3>剧情版</h3><p>约50秒｜剧情表达版本</p><button class="text-link" onclick="playLocalVideo('剧情版','assets/videos/剧情版护手霜加水印.mp4')">在线播放 ↗</button></div></article>
+<article class="card"><div class="thumb" data-mark="VOICE"><button class="play" onclick="playLocalVideo('旁白版','assets/videos/旁白版加水印.mp4')">▶</button></div><div class="card-body"><div class="tag">VERSION C · VOICEOVER</div><h3>旁白版</h3><p>约30秒｜旁白叙事版本</p><button class="text-link" onclick="playLocalVideo('旁白版','assets/videos/旁白版加水印.mp4')">在线播放 ↗</button></div></article>
 </div>
 <div id="handcream-process" class="feature" style="margin-top:36px">
 <div><img src="assets/images/handcream-details.webp" alt="护手霜包装细节与产品规格" style="width:100%;border:1px solid var(--line)"></div>
@@ -85,6 +85,7 @@
 <script>
 function openVideo(title,content){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').textContent=content;document.getElementById('modal').classList.add('open')}
 function playLocalVideo(title,src){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML='<video controls autoplay playsinline style="width:100%;max-height:65vh;background:#000"><source src="'+src+'" type="video/mp4">当前浏览器不支持此视频格式。</video>';document.getElementById('modal').classList.add('open')}
+function playBilibiliVideo(title,bvid){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML='<div style="width:100%;aspect-ratio:16/9;background:#000"><iframe src="https://player.bilibili.com/player.html?bvid='+encodeURIComponent(bvid)+'&page=1&high_quality=1&danmaku=0" title="'+title+'" style="width:100%;height:100%;border:0" scrolling="no" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe></div>';document.getElementById('modal').classList.add('open')}
 function closeVideo(){document.getElementById('modal').classList.remove('open');document.getElementById('modalContent').innerHTML='请在网站配置中替换为实际视频链接。'}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
 </script>
